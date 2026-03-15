@@ -22,6 +22,13 @@ def get_loaders(cfg, transform=None):
     # For now, no dynamic transforms like random rotation or translation
     # to keep the baseline strict. (Can add later if requested).
     # transform is passed in via the argument
+    
+    # Crucial Fix: ensure points are dynamically normalized to unit sphere
+    # to prevent extreme variance blow-ups in BatchNorm1d running stats
+    if transform is None:
+        transform = T.NormalizeScale()
+    else:
+        transform = T.Compose([T.NormalizeScale(), transform])
 
     print(f"Loading ModelNet40 from {data_dir} (num_points={num_points})...")
 
