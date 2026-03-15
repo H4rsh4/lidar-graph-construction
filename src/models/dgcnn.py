@@ -72,7 +72,8 @@ class DGCNNBackbone(nn.Module):
          - data.edge_index (pre-computed by the graph pipeline)
          - data.batch
         """
-        x = data.x if data.x is not None else data.pos
+        # x = data.x if data.x is not None else data.pos
+        x = data.pos
         edge_index = data.edge_index
         batch = data.batch if hasattr(data, 'batch') and data.batch is not None else torch.zeros(x.size(0), dtype=torch.long, device=x.device)
         
