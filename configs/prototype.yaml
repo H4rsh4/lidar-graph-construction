@@ -1,0 +1,24 @@
+# Frozen shared configuration for Prototype Phase
+seed: 42
+num_points: 1024
+batch_size: 32
+epochs: 200
+lr: 0.001
+weight_decay: 0.0001
+optimizer: Adam
+scheduler: CosineAnnealingLR
+
+# Graph Construction variants: knn, radius, delaunay
+graph_type: knn
+
+# knn specific
+k: 20
+
+# radius specific
+# Epsilon is automatically calibrated from a 100-sample subset to match k-NN average degree
+epsilon: auto
+
+# System
+num_workers: 4
+outputs_dir: "outputs"
+dataset_path: "data"

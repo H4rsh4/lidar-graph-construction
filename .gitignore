@@ -1,0 +1,26 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyTorch Geometric downloaded datasets
+data/
+
+# Model checkpoints and outputs
+outputs/
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# IDE/OS environments
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Agentic Flow Tracker
+.agents/
+.github/
+AGENT.ipynb
