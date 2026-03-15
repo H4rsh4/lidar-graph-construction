@@ -37,10 +37,14 @@ def run_evaluation():
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument('--config', type=str, default='configs/prototype.yaml')
+    parser.add_argument('--graph_type', type=str, help="Override graph construction variant")
     args = parser.parse_args()
 
     with open(args.config, 'r') as f:
         cfg = yaml.safe_load(f)
+
+    if args.graph_type:
+        cfg['graph_type'] = args.graph_type
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print(f"Using device: {device}")

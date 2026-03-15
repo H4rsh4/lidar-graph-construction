@@ -21,7 +21,7 @@ def validate(model, loader, graph_transform, device):
     total = 0
     with torch.no_grad():
         for batch in loader:
-            batch = graph_transform(batch)
+            # batch = graph_transform(batch)
             batch = batch.to(device)
             out = model(batch)
             pred = out.argmax(dim=-1)
@@ -35,10 +35,14 @@ def train():
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=str, default="configs/prototype.yaml")
+    parser.add_argument("--graph_type", type=str, help="Override graph construction variant")
     args = parser.parse_args()
 
     with open(args.config, "r") as f:
         cfg = yaml.safe_load(f)
+
+    if args.graph_type:
+        cfg["graph_type"] = args.graph_type
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
@@ -85,7 +89,7 @@ def train():
             optimizer.zero_grad()
 
             # Apply graph construction dynamically on CPU before move to GPU
-            batch = graph_transform(batch)
+            # batch = graph_transform(batch)
             batch = batch.to(device)
 
             out = model(batch)
