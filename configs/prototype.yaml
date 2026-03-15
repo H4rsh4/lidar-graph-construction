@@ -1,7 +1,7 @@
 # Frozen shared configuration for Prototype Phase
 seed: 42
 num_points: 1024
-batch_size: 32
+batch_size: 128
 epochs: 200
 lr: 0.001
 weight_decay: 0.0001

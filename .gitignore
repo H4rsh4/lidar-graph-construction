@@ -4,10 +4,10 @@ __pycache__/
 *$py.class
 
 # PyTorch Geometric downloaded datasets
-data/
+/data/
 
 # Model checkpoints and outputs
-outputs/
+/outputs/
 
 # Virtual Environment
 .venv/
