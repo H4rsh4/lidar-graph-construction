@@ -21,7 +21,7 @@ def validate(model, loader, graph_transform, device):
     total = 0
     with torch.no_grad():
         for batch in loader:
-            # batch = graph_transform(batch)
+            batch = graph_transform(batch)
             batch = batch.to(device)
             out = model(batch)
             pred = out.argmax(dim=-1)
@@ -57,7 +57,7 @@ def train():
     graph_transform = build_graph_transform(cfg, dataloader=calib_loader)
 
     # Load real data with the graph transform integrated into the pipeline
-    train_loader, test_loader = get_loaders(cfg, transform=graph_transform)
+    train_loader, test_loader = get_loaders(cfg)
 
     # Build Model
     model = DGCNNBackbone(num_classes=40).to(device)
@@ -89,7 +89,7 @@ def train():
             optimizer.zero_grad()
 
             # Apply graph construction dynamically on CPU before move to GPU
-            # batch = graph_transform(batch)
+            batch = graph_transform(batch)
             batch = batch.to(device)
 
             out = model(batch)
