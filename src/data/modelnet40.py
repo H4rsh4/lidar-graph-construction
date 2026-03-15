@@ -16,8 +16,8 @@ def get_loaders(cfg, transform=None):
     batch_size = cfg.get("batch_size", 32)
     num_workers = cfg.get("num_workers", 4)
 
-    # Pre-transform: Sample points uniformly from the mesh
-    pre_transform = T.SamplePoints(num_points)
+    # Pre-transform: Sample points uniformly from the mesh, then normalize to unit sphere
+    pre_transform = T.Compose([T.SamplePoints(num_points), T.NormalizeScale()])
 
     # For now, no dynamic transforms like random rotation or translation
     # to keep the baseline strict. (Can add later if requested).
