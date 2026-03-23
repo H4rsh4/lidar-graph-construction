@@ -13,6 +13,21 @@ from src.graphs import build_graph_transform
 from src.models.dgcnn import DGCNNBackbone
 from src.utils.corruptions import apply_corruption
 
+def evaluate_clean(model, loader, graph_transform, device):
+    """Evaluate on clean (uncorrupted) data — same path as training validation."""
+    model.eval()
+    correct = 0
+    total = 0
+    with torch.no_grad():
+        for batch in loader:
+            batch = graph_transform(batch)
+            batch = batch.to(device)
+            out = model(batch)
+            pred = out.argmax(dim=-1)
+            correct += (pred == batch.y).sum().item()
+            total += batch.y.size(0)
+    return correct / total
+
 def evaluate_corruption(model, loader, graph_transform, device, corruption_type, severity):
     model.eval()
     correct = 0
@@ -49,12 +64,10 @@ def run_evaluation():
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print(f"Using device: {device}")
 
-    _, test_loader = get_loaders(cfg)
-    
-    # Since we need dataloader for auto-radius, but we don't have train_loader here,
-    # we'll pass test_loader for calibration just for the sake of the eval script running standalone,
-    # OR we assume the epsilon is manually specified in config for eval. Let's just pass test_loader.
-    graph_transform = build_graph_transform(cfg, dataloader=test_loader)
+    # Load both loaders — train_loader is needed for radius epsilon calibration
+    # to avoid data leakage (must not calibrate on test data)
+    train_loader, test_loader = get_loaders(cfg)
+    graph_transform = build_graph_transform(cfg, dataloader=train_loader)
 
     model = DGCNNBackbone(num_classes=40).to(device)
     
@@ -62,7 +75,7 @@ def run_evaluation():
     model_path = os.path.join(out_dir, 'best_model.pt')
     
     if os.path.exists(model_path):
-        model.load_state_dict(torch.load(model_path, map_location=device))
+        model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
         print(f"Loaded trained model from {model_path}")
     else:
         print(f"WARNING: No trained model found at {model_path}. Evaluating untrained weights!")
@@ -84,9 +97,9 @@ def run_evaluation():
             results[c][str(s)] = acc
             print(f"  Severity {s}: {acc:.4f}")
 
-    # Clean accuracy
+    # Clean accuracy (uses direct eval path, same as training validation)
     print("\nEvaluating Clean Accuracy...")
-    clean_acc = evaluate_corruption(model, test_loader, graph_transform, device, 'clean', 0)
+    clean_acc = evaluate_clean(model, test_loader, graph_transform, device)
     print(f"Clean Acc: {clean_acc:.4f}")
     results['clean'] = {"0": clean_acc}
             

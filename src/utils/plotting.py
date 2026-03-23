@@ -6,8 +6,8 @@ def plot_accuracy_vs_severity(results_file, out_dir):
     with open(results_file, 'r') as f:
         results = json.load(f)
         
-    corruptions = ['gaussian', 'dropout']
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+    corruptions = ['gaussian', 'dropout', 'occlusion']
+    fig, axes = plt.subplots(1, 3, figsize=(16, 4))
     
     clean_acc = results.get('clean', {}).get('0', 0.0)
     

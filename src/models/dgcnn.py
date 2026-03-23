@@ -13,10 +13,10 @@ class StaticEdgeConv(MessagePassing):
         super(StaticEdgeConv, self).__init__(aggr='max') # max aggregation
         self.mlp = nn.Sequential(
             nn.Linear(2 * in_channels, out_channels),
-            nn.BatchNorm1d(out_channels, momentum=0.01),
+            nn.BatchNorm1d(out_channels),
             nn.ReLU(),
             nn.Linear(out_channels, out_channels),
-            nn.BatchNorm1d(out_channels, momentum=0.01),
+            nn.BatchNorm1d(out_channels),
             nn.ReLU()
         )
 
