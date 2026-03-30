@@ -36,6 +36,7 @@ def train():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=str, default="configs/prototype.yaml")
     parser.add_argument("--graph_type", type=str, help="Override graph construction variant")
+    parser.add_argument("--resume", action="store_true", help="Resume from latest checkpoint")
     args = parser.parse_args()
 
     with open(args.config, "r") as f:
@@ -72,13 +73,27 @@ def train():
     out_dir = os.path.join(cfg.get("outputs_dir", "outputs"), cfg["graph_type"])
     os.makedirs(out_dir, exist_ok=True)
     log_file = os.path.join(out_dir, "train_log.csv")
+    checkpoint_file = os.path.join(out_dir, "latest_checkpoint.pt")
 
+    start_epoch = 1
     best_acc = 0.0
+    mode = "w"
 
-    with open(log_file, "w") as f:
-        f.write("epoch,train_loss,train_acc,test_acc\n")
+    if args.resume and os.path.exists(checkpoint_file):
+        print(f"Resuming from checkpoint {checkpoint_file}...")
+        checkpoint = torch.load(checkpoint_file)
+        model.load_state_dict(checkpoint["model_state_dict"])
+        optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
+        scheduler.load_state_dict(checkpoint["scheduler_state_dict"])
+        start_epoch = checkpoint["epoch"] + 1
+        best_acc = checkpoint.get("best_acc", 0.0)
+        mode = "a"
 
-    for epoch in range(1, cfg["epochs"] + 1):
+    with open(log_file, mode) as f:
+        if mode == "w":
+            f.write("epoch,train_loss,train_acc,test_acc\n")
+
+    for epoch in range(start_epoch, cfg["epochs"] + 1):
         model.train()
         total_loss = 0
         correct = 0
@@ -121,6 +136,15 @@ def train():
             best_acc = test_acc
             torch.save(model.state_dict(), os.path.join(out_dir, "best_model.pt"))
             print(f"  -> Saved new best model (Acc: {best_acc:.4f})")
+
+        # Save latest checkpoint
+        torch.save({
+            "epoch": epoch,
+            "model_state_dict": model.state_dict(),
+            "optimizer_state_dict": optimizer.state_dict(),
+            "scheduler_state_dict": scheduler.state_dict(),
+            "best_acc": best_acc
+        }, checkpoint_file)
 
 
 if __name__ == "__main__":
