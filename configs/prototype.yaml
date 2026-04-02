@@ -9,7 +9,7 @@ optimizer: Adam
 scheduler: CosineAnnealingLR
 
 # Graph Construction variants: knn, radius, delaunay
-graph_type: knn
+graph_type: delaunay
 
 # knn specific
 k: 20
