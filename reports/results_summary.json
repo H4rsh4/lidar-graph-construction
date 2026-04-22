@@ -1,0 +1,50 @@
+{
+  "delaunay": {
+    "best_model_present": true,
+    "corruption_results_present": false,
+    "latest_checkpoint_present": true,
+    "epochs_logged": 155,
+    "best_val_test_acc": 0.9019,
+    "best_val_epoch": 147,
+    "last_epoch": 155,
+    "last_train_loss": 0.0014,
+    "last_train_acc": 1.0,
+    "last_test_acc": 0.8971
+  },
+  "knn": {
+    "best_model_present": true,
+    "corruption_results_present": true,
+    "latest_checkpoint_present": false,
+    "epochs_logged": 200,
+    "best_val_test_acc": 0.8922,
+    "best_val_epoch": 163,
+    "last_epoch": 200,
+    "last_train_loss": 0.0016,
+    "last_train_acc": 1.0,
+    "last_test_acc": 0.8874,
+    "clean_eval_acc": 0.8922204213938412,
+    "gaussian_auc_0_5": 4.206239870340356,
+    "gaussian_mean_severity_acc": 0.8245542949756888,
+    "dropout_auc_0_5": 4.353525121555916,
+    "dropout_mean_severity_acc": 0.8648298217179903,
+    "occlusion_sev1_acc": 0.37439222042139386
+  },
+  "radius": {
+    "best_model_present": true,
+    "corruption_results_present": true,
+    "latest_checkpoint_present": true,
+    "epochs_logged": 200,
+    "best_val_test_acc": 0.8805,
+    "best_val_epoch": 62,
+    "last_epoch": 200,
+    "last_train_loss": 0.0144,
+    "last_train_acc": 0.9963,
+    "last_test_acc": 0.8801,
+    "clean_eval_acc": 0.8760129659643436,
+    "gaussian_auc_0_5": 3.9979740680713127,
+    "gaussian_mean_severity_acc": 0.7729335494327391,
+    "dropout_auc_0_5": 4.2258914100486225,
+    "dropout_mean_severity_acc": 0.8323338735818476,
+    "occlusion_sev1_acc": 0.42301458670988656
+  }
+}
