@@ -1,6 +1,7 @@
 from .knn_graph import KNNGraphTransform
 from .radius_graph import RadiusGraphTransform
 from .delaunay_graph import DelaunayGraphTransform
+from .alpha_graph import AlphaComplexTransform
 
 def build_graph_transform(cfg, dataloader=None):
     """
@@ -30,6 +31,14 @@ def build_graph_transform(cfg, dataloader=None):
     elif graph_type == "delaunay":
         print("Using Delaunay Triangulation (1-skeleton) Graph construction")
         return DelaunayGraphTransform()
+
+    elif graph_type == "alpha":
+        alpha_quantile = cfg.get("alpha_quantile", 0.75)
+        print(
+            "Using Alpha-Complex Graph construction "
+            f"(circumradius^2 quantile={alpha_quantile})"
+        )
+        return AlphaComplexTransform(alpha_quantile=alpha_quantile)
         
     else:
         raise ValueError(f"Unknown graph_type: {graph_type}")

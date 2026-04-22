@@ -8,7 +8,7 @@ weight_decay: 0.0001
 optimizer: Adam
 scheduler: CosineAnnealingLR
 
-# Graph Construction variants: knn, radius, delaunay
+# Graph Construction variants: knn, radius, delaunay, alpha
 graph_type: delaunay
 
 # knn specific
@@ -17,6 +17,9 @@ k: 20
 # radius specific
 # Epsilon is automatically calibrated from a 100-sample subset to match k-NN average degree
 epsilon: auto
+
+# alpha-complex specific
+alpha_quantile: 0.75
 
 # System
 num_workers: 4

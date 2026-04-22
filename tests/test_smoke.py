@@ -9,6 +9,7 @@ from torch_geometric.data import Data, Batch
 from src.graphs.knn_graph import KNNGraphTransform
 from src.graphs.radius_graph import RadiusGraphTransform
 from src.graphs.delaunay_graph import DelaunayGraphTransform
+from src.graphs.alpha_graph import AlphaComplexTransform
 from src.models.dgcnn import DGCNNBackbone
 
 def create_dummy_batch(batch_size=4, num_points=1024):
@@ -68,9 +69,19 @@ def test_delaunay_smoke():
     out = run_forward_pass(transform, model, batch)
     assert not torch.isnan(out).any(), "Output contains NaNs"
     print("Delaunay Smoke Test Passed")
+
+def test_alpha_smoke():
+    batch = create_dummy_batch()
+    transform = AlphaComplexTransform(alpha_quantile=0.75)
+    model = DGCNNBackbone(num_classes=40)
+
+    out = run_forward_pass(transform, model, batch)
+    assert not torch.isnan(out).any(), "Output contains NaNs"
+    print("Alpha Smoke Test Passed")
     
 if __name__ == '__main__':
     test_knn_smoke()
     test_radius_smoke()
     test_delaunay_smoke()
+    test_alpha_smoke()
     print("ALL SMOKE TESTS PASSED!")
