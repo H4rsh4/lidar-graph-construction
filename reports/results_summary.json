@@ -1,7 +1,7 @@
 {
   "delaunay": {
     "best_model_present": true,
-    "corruption_results_present": false,
+    "corruption_results_present": true,
     "latest_checkpoint_present": true,
     "epochs_logged": 155,
     "best_val_test_acc": 0.9019,
@@ -9,7 +9,13 @@
     "last_epoch": 155,
     "last_train_loss": 0.0014,
     "last_train_acc": 1.0,
-    "last_test_acc": 0.8971
+    "last_test_acc": 0.8971,
+    "clean_eval_acc": 0.9019448946515397,
+    "gaussian_auc_0_5": 4.048217179902755,
+    "gaussian_mean_severity_acc": 0.7901134521880064,
+    "dropout_auc_0_5": 4.426458670988655,
+    "dropout_mean_severity_acc": 0.8814424635332252,
+    "occlusion_sev1_acc": 0.41774716369529985
   },
   "knn": {
     "best_model_present": true,
