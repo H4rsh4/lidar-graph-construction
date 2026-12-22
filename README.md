@@ -37,8 +37,9 @@ message passing: a point with no neighbour contributes nothing.
    points that are not all on one plane. All 219 test objects with 1–3 points have no Delaunay
    graph. Being flat almost never mattered: only 2 of the 17,255 objects with four or more points
    (5 and 6 points each) failed that way, because real returns are never exactly coplanar. In all,
-   1.3% of objects get no graph. Everywhere else Delaunay stays within about a point of k-NN
-   while using **43% fewer edges** (6.4 against 12.1 per point), so it trains about a third faster.
+   1.3% of objects get no graph. Everywhere else Delaunay stays within about a point of k-NN, and
+   it is cheaper: EdgeConv passes **32% fewer messages** (13.6 against 19.9 per point), and a
+   training pass on the same objects takes 34% less time ([measured](results/kitti/graph_cost.md)).
 4. **About two thirds of KITTI's occlusion penalty is just fewer points.** Largely occluded
    objects score 11.3 points below fully visible ones with k-NN. Re-weighted to the same mix of
    points per object, the gap is 3.8 points; the rest is the partial view itself.
@@ -79,7 +80,8 @@ Per-object predictions: [results/demo/drive_0093_objects.csv](results/demo/drive
 
 Full tables (by points, range, KITTI occlusion and difficulty, per-class recall, objects
 with no graph, the self-loop ablation and graph structure):
-[results/kitti/tables.md](results/kitti/tables.md).
+[results/kitti/tables.md](results/kitti/tables.md). Edges, messages and training time per graph:
+[results/kitti/graph_cost.md](results/kitti/graph_cost.md).
 
 **Balanced accuracy (%) by LiDAR points on the object**, mean ± std over 3 seeds:
 
@@ -187,6 +189,7 @@ python scripts/run_kitti_study.py --seeds 0 --tag _selfloop --set graph.self_loo
 # 3. tables and figures -> results/kitti/
 python scripts/analyze_kitti.py
 python scripts/animate_distant_car.py
+python scripts/benchmark_graph_cost.py   # edges, messages and time per training pass, per graph
 
 python -m pytest tests/      # geometry, degenerate graphs, end-to-end pipeline
 ```
@@ -220,7 +223,8 @@ then `python src/evaluate.py` with the same arguments, and `python scripts/plot_
 ```
 configs/          kitti.yaml, modelnet40.yaml
 scripts/          extract_kitti_objects.py, run_kitti_study.py, analyze_kitti.py,
-                  animate_distant_car.py, classify_drive.py, render_drive_video.py,
+                  animate_distant_car.py, benchmark_graph_cost.py, classify_drive.py,
+                  render_drive_video.py,
                   export_drive_viewer.py, plot_modelnet40.py
 src/data/         kitti.py (labels, calibration, box cropping), kitti_objects.py (splits,
                   preprocessing, cached graphs), kitti_raw.py (raw drives and their tracks),

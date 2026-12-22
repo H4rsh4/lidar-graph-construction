@@ -1,0 +1,42 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.6.0+cu124",
+  "objects": 4096,
+  "batch_size": 64,
+  "passes": 3,
+  "graphs": {
+    "knn": {
+      "seconds_per_pass": [
+        6.64,
+        6.94,
+        6.9
+      ],
+      "median_seconds": 6.9,
+      "undirected_edges_per_point": 12.05,
+      "messages_per_point": 20.0,
+      "messages_per_point_all_objects": 19.91
+    },
+    "radius": {
+      "seconds_per_pass": [
+        8.38,
+        8.79,
+        8.65
+      ],
+      "median_seconds": 8.65,
+      "undirected_edges_per_point": 6.42,
+      "messages_per_point": 12.56,
+      "messages_per_point_all_objects": 21.45
+    },
+    "delaunay": {
+      "seconds_per_pass": [
+        4.59,
+        4.55,
+        4.49
+      ],
+      "median_seconds": 4.55,
+      "undirected_edges_per_point": 6.34,
+      "messages_per_point": 12.69,
+      "messages_per_point_all_objects": 13.62
+    }
+  }
+}
