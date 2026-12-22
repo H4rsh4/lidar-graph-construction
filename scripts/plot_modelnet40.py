@@ -1,6 +1,6 @@
 """
-Generate / regenerate all figures for compgeo_robustness_paper.tex.
-Reads raw data from outputs/ and reports/characterization_results.json.
+Regenerate the ModelNet40-C figures in results/modelnet40/figures/.
+Reads training runs from outputs/<graph>/ and results/modelnet40/characterization_results.json.
 """
 import json
 import os
@@ -12,8 +12,8 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 
 # ── Paths ──────────────────────────────────────────────────────────────
-ROOT = os.path.dirname(os.path.abspath(__file__))
-PROJECT = os.path.dirname(ROOT)
+PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(PROJECT, "results", "modelnet40")
 FIG_DIR = os.path.join(ROOT, "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
 

@@ -1,8 +1,6 @@
-import torch
 from torch_geometric.datasets import ModelNet
 import torch_geometric.transforms as T
 from torch_geometric.loader import DataLoader
-import os
 
 
 def get_loaders(cfg, transform=None):

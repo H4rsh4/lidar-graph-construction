@@ -31,13 +31,13 @@ HISTOGRAM_BINS = 60
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Characterize ModelNet40 graph constructions.")
-    parser.add_argument("--config", type=str, default="configs/prototype.yaml")
+    parser.add_argument("--config", type=str, default="configs/modelnet40.yaml")
     parser.add_argument("--num_samples", type=int, default=50)
     parser.add_argument("--split", choices=["train", "test"], default="test")
     parser.add_argument(
         "--output",
         type=str,
-        default=os.path.join("reports", "characterization_results.json"),
+        default=os.path.join("results", "modelnet40", "characterization_results.json"),
     )
     return parser.parse_args()
 

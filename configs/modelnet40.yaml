@@ -1,4 +1,4 @@
-# Frozen shared configuration for Prototype Phase
+# ModelNet40 classification: one shared configuration; only graph_type changes between runs
 seed: 42
 num_points: 1024
 batch_size: 128

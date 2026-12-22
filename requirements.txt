@@ -1,7 +1,12 @@
-torch>=2.0.0
+torch>=2.0,<2.10   # tested with 2.6 and 2.9; PyG 2.8 breaks on torch 2.16 (no torch.jit.script)
 torch-geometric>=2.3.0
 scipy
 numpy
+pandas
 matplotlib
-tqdm
 pyyaml
+tqdm
+pytest
+
+# Optional but much faster: compiled scatter / k-NN kernels matching your torch + CUDA build, e.g.
+#   pip install torch_scatter torch_cluster -f https://data.pyg.org/whl/torch-2.6.0+cu124.html

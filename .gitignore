@@ -1,26 +1,29 @@
-# Byte-compiled / optimized / DLL files
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
+.pytest_cache/
 
-# PyTorch Geometric downloaded datasets
-/data/
-
-# Model checkpoints and outputs
-/outputs/
-
-# Virtual Environment
+# Environments
 .venv/
 venv/
 env/
 
-# IDE/OS environments
+# Datasets and caches (KITTI object cache, cached graphs, ModelNet40 download)
+/data/
+
+# Training runs: checkpoints and per-run logs (summaries live in results/)
+/outputs/
+
+# Local-only material kept out of the public tree
+/_archive/
+/.agents/
+/.qodo/
+
+# IDE / OS
 .vscode/
 .idea/
 .DS_Store
 *.swp
 
-# Agentic Flow Tracker
-.agents/
-.github/
-AGENT.ipynb
+# Regenerable and large: per-object graph diagnostics
+/results/kitti/graph_diagnostics.csv

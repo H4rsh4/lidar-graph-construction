@@ -3,7 +3,6 @@ import sys
 import yaml
 import json
 import torch
-from tqdm import tqdm
 
 # Add the project root to sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
@@ -51,7 +50,7 @@ def evaluate_corruption(model, loader, graph_transform, device, corruption_type,
 def run_evaluation():
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument('--config', type=str, default='configs/prototype.yaml')
+    parser.add_argument('--config', type=str, default='configs/modelnet40.yaml')
     parser.add_argument('--graph_type', type=str, help="Override graph construction variant")
     args = parser.parse_args()
 

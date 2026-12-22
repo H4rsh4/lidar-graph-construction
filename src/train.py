@@ -34,7 +34,7 @@ def train():
     import argparse
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", type=str, default="configs/prototype.yaml")
+    parser.add_argument("--config", type=str, default="configs/modelnet40.yaml")
     parser.add_argument("--graph_type", type=str, help="Override graph construction variant")
     parser.add_argument("--resume", action="store_true", help="Resume from latest checkpoint")
     args = parser.parse_args()

@@ -30,12 +30,12 @@ def parse_args():
     parser.add_argument(
         "--results",
         type=str,
-        default=os.path.join("reports", "characterization_results.json"),
+        default=os.path.join("results", "modelnet40", "characterization_results.json"),
     )
     parser.add_argument(
         "--out_dir",
         type=str,
-        default=os.path.join("reports", "figures"),
+        default=os.path.join("results", "modelnet40", "figures"),
     )
     return parser.parse_args()
 

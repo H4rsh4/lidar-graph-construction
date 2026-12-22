@@ -1,6 +1,5 @@
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 from torch_geometric.nn import MessagePassing, global_max_pool
 
 class StaticEdgeConv(MessagePassing):
@@ -22,6 +21,10 @@ class StaticEdgeConv(MessagePassing):
 
     def forward(self, x, edge_index):
         # x: [N, in_channels], edge_index: [2, E]
+        if edge_index.size(1) == 0:
+            # No edges anywhere in the batch: max-aggregation gives zeros, as it does for
+            # any node without neighbours. Skip the MLP so BatchNorm never sees 0 rows.
+            return x.new_zeros(x.size(0), self.mlp[0].out_features)
         return self.propagate(edge_index, x=x)
 
     def message(self, x_i, x_j):
