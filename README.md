@@ -7,7 +7,10 @@ backbone fixed and swaps only that decision (**k-NN**, **radius ball** or **3D D
 tests it where it gets hard: **34,856 cars, pedestrians and cyclists cut from real KITTI LiDAR
 scans**, from close objects with 14,000 returns down to distant ones with a single point.
 
-![One distant car, three graphs](results/kitti/distant_car_graphs.gif)
+![A KITTI drive the models never saw: camera, LiDAR and one cyclist drawn with each graph](results/demo/drive_0093_cyclist.gif)
+
+**[Open the interactive viewer](https://h4rsh4.github.io/lidar-graph-construction/)** to play the drive, click any object and rotate its three
+graphs, or **[watch the 43-second video](https://h4rsh4.github.io/lidar-graph-construction/video/drive_0093.mp4)**.
 
 On 17,474 held-out KITTI objects, **k-NN and Delaunay graphs tie** (93.4% and 92.9% balanced
 accuracy over three seeds) and **the radius graph trails at 88.8%**. Its loss is concentrated in
@@ -42,9 +45,35 @@ message passing: a point with no neighbour contributes nothing.
 5. **Point count dominates everything else.** With 100 or more points every graph scores at
    least 99%. Below 20 points, cyclist recall falls under 50% for k-NN and Delaunay.
 
+## On a real drive
+
+The demo plays KITTI raw drive `2011_09_26_drive_0093` (433 frames at 10 Hz). That drive belongs to
+KITTI's validation split, so none of its scans was used in training. Every Car, Pedestrian and
+Cyclist in KITTI's ground-truth tracks is cut out of each scan and classified by the three seed-0
+models, k-NN, radius and Delaunay, exactly as in the benchmark. Above each box, one marker per
+graph shows the verdict: filled if correct, a ring if wrong, a cross if that graph has no edges and
+the model can only give its fixed answer for an empty graph.
+
+The clip above follows a cyclist riding toward the car from 76 m. k-NN and Delaunay connect its
+7–23 points and flicker between *cyclist* and *pedestrian*, mostly *pedestrian* between 56 and 40 m,
+then hold *cyclist* from about 39 m. The radius graph has no edges for most of the approach, and
+its model answers *cyclist* for every empty graph, so it looks right for the wrong reason: the same
+model calls sparse cars cyclists too, and in the few frames where its graph does connect some of
+the cyclist's points it says *pedestrian*.
+
+| On drive 0093 (2,792 object-frames) | k-NN | Radius | Delaunay |
+|---|---|---|---|
+| Accuracy | 97.4% | 93.3% | 97.5% |
+| Balanced accuracy | 88.0% | 77.1% | 86.8% |
+| Object-frames with no graph | 0.0% | 4.3% | 0.1% |
+
+Per-object predictions: [results/demo/drive_0093_objects.csv](results/demo/drive_0093_objects.csv).
+
 ## Figures
 
 ![Balanced accuracy against LiDAR points per object](results/kitti/accuracy_vs_points.png)
+
+![One distant car, three graphs, rotating](results/kitti/distant_car_graphs.gif)
 
 ![One distant car drawn with each graph](results/kitti/distant_car_graphs.png)
 
@@ -165,6 +194,24 @@ python -m pytest tests/      # geometry, degenerate graphs, end-to-end pipeline
 Extraction reads about 14 GB of scans (15 minutes from a network drive); each training run takes
 15–30 minutes on an NVIDIA L4 or a laptop RTX 4060.
 
+The drive demo (needs trained models in `outputs/kitti/`):
+
+```bash
+# KITTI raw drive 0093 with its tracks and calibration, from the KITTI raw-data page's download mirror
+mkdir -p data/kitti_raw && cd data/kitti_raw
+curl -O https://s3.eu-central-1.amazonaws.com/avg-kitti/raw_data/2011_09_26_drive_0093/2011_09_26_drive_0093_sync.zip
+curl -O https://s3.eu-central-1.amazonaws.com/avg-kitti/raw_data/2011_09_26_drive_0093/2011_09_26_drive_0093_tracklets.zip
+curl -O https://s3.eu-central-1.amazonaws.com/avg-kitti/raw_data/2011_09_26_calib.zip
+# unzip all three so that 2011_09_26/2011_09_26_drive_0093_sync/tracklet_labels.xml exists
+cd ../..
+python scripts/classify_drive.py --drive 93          # every object, every frame, three models
+python scripts/render_drive_video.py --drive 93      # -> results/demo/drive_0093.mp4
+python scripts/export_drive_viewer.py --drive 93     # -> data/demo/site (static; any web server)
+```
+
+Pick any drive from KITTI's validation split; the object devkit's `mapping/train_mapping.txt` says
+which drives those are.
+
 The ModelNet40 stage: `python src/train.py --config configs/modelnet40.yaml --graph_type delaunay`,
 then `python src/evaluate.py` with the same arguments, and `python scripts/plot_modelnet40.py`.
 
@@ -173,14 +220,18 @@ then `python src/evaluate.py` with the same arguments, and `python scripts/plot_
 ```
 configs/          kitti.yaml, modelnet40.yaml
 scripts/          extract_kitti_objects.py, run_kitti_study.py, analyze_kitti.py,
-                  animate_distant_car.py, plot_modelnet40.py
+                  animate_distant_car.py, classify_drive.py, render_drive_video.py,
+                  export_drive_viewer.py, plot_modelnet40.py
 src/data/         kitti.py (labels, calibration, box cropping), kitti_objects.py (splits,
-                  preprocessing, cached graphs), modelnet40.py
+                  preprocessing, cached graphs), kitti_raw.py (raw drives and their tracks),
+                  modelnet40.py
 src/graphs/       pointset.py (k-NN / radius / Delaunay for one object, with failure status),
                   batched transforms for ModelNet40, alpha_graph.py
 src/models/       dgcnn.py (static EdgeConv backbone)
-src/              train_kitti.py, train.py / evaluate.py (ModelNet40)
-results/          kitti/ and modelnet40/: tables, summaries, figures
+src/              train_kitti.py, drive_classify.py (classify a raw drive),
+                  train.py / evaluate.py (ModelNet40)
+viewer/           the interactive drive viewer (HTML, JS, three.js)
+results/          kitti/, demo/ and modelnet40/: tables, summaries, figures
 tests/            unit and end-to-end tests
 ```
 
@@ -198,3 +249,7 @@ tests/            unit and end-to-end tests
 [PointPillars-RT](https://github.com/H4rsh4/cv-project): density-aware compute budgeting for
 PointPillars 3D detection on KITTI, using the same KITTI data. That study's headline was a clean
 negative result: per-frame density routing did not beat a fixed budget.
+
+KITTI data and the frames derived from it (the demo GIF, video and viewer) are © KITTI
+(Geiger et al., Karlsruhe Institute of Technology and Toyota Technological Institute at Chicago),
+licensed CC BY-NC-SA 3.0.
