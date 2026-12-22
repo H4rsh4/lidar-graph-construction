@@ -81,10 +81,18 @@ def split_indices(cache: ObjectCache, split: str, select_fraction: float = 0.1,
 
 def preprocess(cache: ObjectCache, i: int, max_points: int, normalize: str) -> tuple[np.ndarray, np.ndarray]:
     """Return (points, kept point indices) for object ``i`` after capping and normalising."""
-    pts = cache.raw_points(i).astype(np.float64)
+    return prepare_points(cache.raw_points(i), max_points, normalize, seed=int(i))
+
+
+def prepare_points(points: np.ndarray, max_points: int, normalize: str, seed: int) -> tuple[np.ndarray, np.ndarray]:
+    """Cap an object's box-frame points at ``max_points`` (seeded subsample) and normalise them.
+
+    Shared by training and by anything that classifies new objects, so both see identical input.
+    """
+    pts = np.asarray(points, dtype=np.float64)
     keep = np.arange(len(pts))
     if len(pts) > max_points:
-        keep = np.sort(np.random.default_rng(int(i)).choice(len(pts), max_points, replace=False))
+        keep = np.sort(np.random.default_rng(seed).choice(len(pts), max_points, replace=False))
         pts = pts[keep]
     if normalize == "unit_sphere":
         pts = pts - pts.mean(axis=0)
