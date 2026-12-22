@@ -1,0 +1,28 @@
+{
+  "drive": "2011_09_26_drive_0093",
+  "frames": 433,
+  "object_frames": 2792,
+  "classes": {
+    "Car": 2544,
+    "Pedestrian": 143,
+    "Cyclist": 105
+  },
+  "models": "seed 0",
+  "graphs": {
+    "knn": {
+      "accuracy": 0.9739,
+      "balanced_accuracy": 0.8805,
+      "no_graph_fraction": 0.0
+    },
+    "radius": {
+      "accuracy": 0.9327,
+      "balanced_accuracy": 0.771,
+      "no_graph_fraction": 0.0433
+    },
+    "delaunay": {
+      "accuracy": 0.9746,
+      "balanced_accuracy": 0.8675,
+      "no_graph_fraction": 0.0014
+    }
+  }
+}

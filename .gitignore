@@ -27,3 +27,6 @@ env/
 
 # Regenerable and large: per-object graph diagnostics
 /results/kitti/graph_diagnostics.csv
+
+# The demo video is published with the viewer on the gh-pages branch, not on main
+/results/demo/*.mp4

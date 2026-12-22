@@ -7,6 +7,7 @@ matplotlib
 pyyaml
 tqdm
 pytest
+imageio-ffmpeg     # only to encode the demo video
 
 # Optional but much faster: compiled scatter / k-NN kernels matching your torch + CUDA build, e.g.
 #   pip install torch_scatter torch_cluster -f https://data.pyg.org/whl/torch-2.6.0+cu124.html
