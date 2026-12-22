@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>k-NN vs radius vs Delaunay on a KITTI LiDAR drive</title>
+<meta name="description" content="Play a KITTI drive frame by frame and see how k-NN, radius and Delaunay graphs connect each object's LiDAR points, and what a classifier trained on each graph decides.">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+             "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>k-NN vs radius vs Delaunay graphs on a KITTI LiDAR drive</h1>
+    <p class="sub"><span id="drive-name">KITTI raw drive</span>, from the validation split: no scan in it was used in training.
+      Boxes are KITTI ground truth; each class comes from a model trained on that graph.
+      <a href="https://github.com/H4rsh4/lidar-graph-construction">Code and results</a><span id="video-link"></span></p>
+  </div>
+  <div class="score" id="score" aria-live="polite"></div>
+</header>
+
+<main>
+  <section class="left">
+    <div class="cam-wrap">
+      <canvas id="cam" aria-label="Camera image with ground-truth boxes; click a box to select the object"></canvas>
+    </div>
+    <div class="bev-wrap">
+      <canvas id="bev" aria-label="Bird's-eye view of the LiDAR scan; click a box to select the object"></canvas>
+    </div>
+  </section>
+
+  <section class="right">
+    <div class="obj-head">
+      <h2 id="obj-title">Loading…</h2>
+      <p class="sub" id="obj-sub">Same points, three ways to connect them. Drag to rotate, scroll to zoom.</p>
+    </div>
+    <div class="views">
+      <canvas id="gl"></canvas>
+      <div class="view-labels" id="view-labels"></div>
+    </div>
+  </section>
+</main>
+
+<div class="transport">
+  <button id="play" aria-label="Play or pause (space)">▶</button>
+  <button id="prev" aria-label="Previous frame (left arrow)">‹</button>
+  <button id="next" aria-label="Next frame (right arrow)">›</button>
+  <input id="slider" type="range" min="0" max="0" value="0" aria-label="Frame">
+  <span id="frame-label" class="mono">frame 0</span>
+  <label class="toggle"><input type="checkbox" id="follow" checked> follow the featured object</label>
+  <select id="speed" aria-label="Playback speed">
+    <option value="1">10 Hz (real time)</option>
+    <option value="0.5">5 Hz</option>
+    <option value="0.25">2.5 Hz</option>
+  </select>
+</div>
+
+<section class="below">
+  <div class="legend">
+    <h3>Reading the markers</h3>
+    <p>Above each box there is one marker per graph, in that graph's colour:</p>
+    <ul>
+      <li><span class="mk filled"></span> classified correctly</li>
+      <li><span class="mk ring"></span> classified wrongly</li>
+      <li><span class="mk cross">×</span> the graph has no edges, so the model gives the same fixed answer
+        it gives every empty graph</li>
+    </ul>
+    <p>Radius uses one distance, tuned on dense objects; on a distant object no two points are that close,
+      so the graph falls apart or vanishes. Delaunay needs at least four points that are not all on one plane.
+      k-NN always connects every point to its nearest others.</p>
+  </div>
+  <div class="table-wrap">
+    <h3>Objects in this frame</h3>
+    <table id="objects">
+      <thead><tr><th>Object</th><th>Range</th><th>Points</th><th class="g-knn">k-NN</th><th class="g-radius">Radius</th><th class="g-delaunay">Delaunay</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  Data: <a href="https://www.cvlibs.net/datasets/kitti/raw_data.php">KITTI raw</a>
+  (Geiger et al., CC BY-NC-SA 3.0). Viewer, models and analysis:
+  <a href="https://github.com/H4rsh4/lidar-graph-construction">lidar-graph-construction</a>.
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
