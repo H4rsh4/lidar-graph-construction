@@ -1,0 +1,27 @@
+# Classify Car / Pedestrian / Cyclist point clouds cut from real KITTI Velodyne scans.
+# Only `graph.type` changes between the runs being compared.
+
+object_cache: data/kitti_objects.npz   # written by scripts/extract_kitti_objects.py
+max_points: 512        # denser objects are randomly subsampled (seeded per object)
+min_points: 1          # keep every labelled object that has at least one return
+normalize: unit_sphere # unit_sphere: shape only; metric: box-centred metres
+select_fraction: 0.1   # share of KITTI train frames held out to pick the checkpoint
+graph_cache_dir: data/graphs  # graphs are built once per (graph, split) and reused
+
+graph:
+  type: knn            # knn | radius | delaunay
+  k: 20                # k-NN degree; also the target mean degree when calibrating epsilon
+  epsilon: auto        # radius: calibrated once on dense training objects
+  max_neighbors: 64    # radius: cap neighbours per point, as PyG's radius_graph does
+  joggle: false        # delaunay: true = qhull "QJ", which always triangulates (slivers on flat input)
+
+epochs: 40
+batch_size: 64
+lr: 0.001
+weight_decay: 0.0001
+class_weighting: inverse_frequency   # Car outnumbers Cyclist about 18:1
+augment: true          # random X/Y mirror + rotation about Z (distance-preserving)
+augment_rotate_deg: 15
+amp: true             # bf16 autocast on CUDA (~10x faster than fp32 here)
+seed: 0
+outputs_dir: outputs/kitti
