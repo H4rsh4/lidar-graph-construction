@@ -1,0 +1,45 @@
+{
+  "config": {
+    "object_cache": "data/kitti_objects.npz",
+    "max_points": 512,
+    "min_points": 1,
+    "normalize": "unit_sphere",
+    "select_fraction": 0.1,
+    "graph_cache_dir": "data/graphs",
+    "graph": {
+      "type": "radius",
+      "k": 20,
+      "epsilon": "auto",
+      "max_neighbors": 64,
+      "joggle": false
+    },
+    "epochs": 40,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "class_weighting": "inverse_frequency",
+    "augment": true,
+    "augment_rotate_deg": 15,
+    "amp": true,
+    "seed": 2,
+    "outputs_dir": "outputs/kitti",
+    "cuda_memory_fraction": 0.45
+  },
+  "graph": {
+    "type": "radius",
+    "k": 20,
+    "epsilon": 0.12025602614818787,
+    "max_neighbors": 64,
+    "joggle": false
+  },
+  "device": "cuda",
+  "torch": "2.9.1+cu129",
+  "gpu": "NVIDIA L4",
+  "graph_build_seconds": 5.9,
+  "mean_epoch_seconds": 62.1,
+  "best_epoch": 29,
+  "select_balanced_acc": 0.8899,
+  "test_balanced_acc": 0.8893,
+  "test_acc": 0.8949,
+  "test_objects": 17474
+}
