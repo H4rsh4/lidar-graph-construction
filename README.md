@@ -244,11 +244,7 @@ tests/            unit and end-to-end tests
 - One sensor (Velodyne HDL-64E). Sparser 32- and 16-beam LiDARs push more objects into the
   regime where the graphs disagree.
 
-## Related
-
-[PointPillars-RT](https://github.com/H4rsh4/cv-project): density-aware compute budgeting for
-PointPillars 3D detection on KITTI, using the same KITTI data. That study's headline was a clean
-negative result: per-frame density routing did not beat a fixed budget.
+## Data licence
 
 KITTI data and the frames derived from it (the demo GIF, video and viewer) are © KITTI
 (Geiger et al., Karlsruhe Institute of Technology and Toyota Technological Institute at Chicago),
